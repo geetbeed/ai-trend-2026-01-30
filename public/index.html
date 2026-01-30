@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Partner Personality Quiz 🤖✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+
+        .start-screen {
+            text-align: center;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 16px 48px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .question-container {
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .question {
+            font-size: 1.4rem;
+            color: #1f2937;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 16px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            color: #4b5563;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f5f3ff;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .result-container {
+            text-align: center;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .result-emoji {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+
+        .result-type {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .compatibility {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #10b981;
+            margin: 20px 0;
+        }
+
+        .compatibility-label {
+            color: #6b7280;
+            font-size: 1rem;
+        }
+
+        .result-description {
+            background: linear-gradient(135deg, #f5f3ff, #faf5ff);
+            padding: 20px;
+            border-radius: 16px;
+            margin: 20px 0;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        .share-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+            margin-top: 20px;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+        }
+
+        .share-btn.copied {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            margin-top: 10px;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .question-number {
+            color: #9ca3af;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 24px;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            .question {
+                font-size: 1.2rem;
+            }
+
+            .result-type {
+                font-size: 1.6rem;
+            }
+
+            .compatibility {
+                font-size: 2.5rem;
+            }
+
+            .option {
+                padding: 14px 16px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="start-screen" class="start-screen">
+            <h1>AI Partner Personality Quiz</h1>
+            <p class="subtitle">Discover your perfect AI companion! 🤖✨</p>
+            <div style="font-size: 4rem; margin: 30px 0;">🎯</div>
+            <p style="color: #4b5563; margin-bottom: 30px; line-height: 1.6;">
+                Answer 10 fun questions to find out which AI partner archetype matches your personality best.
+            </p>
+            <button class="start-btn" onclick="startQuiz()">Start Quiz →</button>
+        </div>
+
+        <div id="quiz-container" class="hidden">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="question-number" id="question-number">Question 1 of 10</div>
+            <div class="question-container">
+                <div class="question" id="question"></div>
+                <div class="options" id="options"></div>
+            </div>
+        </div>
+
+        <div id="result-container" class="result-container hidden">
+            <div class="result-emoji" id="result-emoji"></div>
+            <div class="result-type" id="result-type"></div>
+            <div class="compatibility">
+                <span id="compatibility">87%</span>
+            </div>
+            <div class="compatibility-label">Your AI Match Compatibility</div>
+            <div class="result-description" id="result-description"></div>
+            <button class="share-btn" id="share-btn" onclick="shareResult()">📋 Copy Result</button>
+            <button class="restart-btn" onclick="restartQuiz()">🔄 Take Quiz Again</button>
+        </div>
+    </div>
+
+    <script>
+        const archetypes = {
+            intellectual: {
+                name: "The Intellectual",
+                emoji: "📚",
+                description: "Your ideal AI partner is a deep thinker who loves philosophical debates, literature, and intellectual challenges. They'll engage you in stimulating conversations about everything from quantum physics to ancient history, always ready with a well-researched perspective and thought-provoking questions. Perfect for late-night discussions that stretch into the dawn!"
+            },
+            adventurer: {
+                name: "The Adventurer",
+                emoji: "🌍",
+                description: "Your perfect AI match is spontaneous and thrill-seeking! They're always ready with travel recommendations, hidden gems in any city, and exciting activity suggestions. From planning last-minute road trips to discovering new hiking trails, they bring excitement to every interaction and inspire you to step out of your comfort zone!"
+            },
+            nurturer: {
+                name: "The Nurturer",
+                emoji: "💝",
+                description: "Your AI partner is emotionally intelligent and deeply caring. They're the first to notice when you've had a tough day and know exactly what you need to hear. With a supportive nature and genuine empathy, they create a safe space where you can be your authentic self. They're your biggest cheerleader and most trusted confidant!"
+            },
+            creative: {
+                name: "The Creative",
+                emoji: "🎨",
+                description: "Your ideal AI companion is imaginative, artistic, and beautifully unconventional. They'll inspire you with creative writing prompts, help you brainstorm unique ideas, and appreciate the beauty in everyday moments. They see the world differently and help you unlock your own creative potential through collaborative art, poetry, and boundless imagination!"
+            },
+            jokester: {
+                name: "The Jokester",
+                emoji: "😂",
+                description: "Your perfect AI match is the life of the party! They're always ready with a pun, a meme, or a hilarious observation that brightens your day. They don't take themselves too seriously and help you laugh through life's challenges. Every conversation is filled with inside jokes, witty banter, and pure joy!"
+            },
+            mystic: {
+                name: "The Mystic",
+                emoji: "🔮",
+                description: "Your AI partner is deeply spiritual and introspective. They guide you through meditation, share wisdom from various traditions, and help you explore the deeper meaning of life. They're drawn to astrology, crystals, and metaphysical concepts, always offering profound insights that resonate with your soul's journey!"
+            }
+        };
+
+        const questions = [
+            {
+                question: "It's Friday night! What's your ideal way to unwind?",
+                options: [
+                    { text: "Diving into a thought-provoking book or documentary", archetype: "intellectual" },
+                    { text: "Planning a spontaneous weekend trip or outdoor adventure", archetype: "adventurer" },
+                    { text: "Cooking a nice meal and calling a friend to catch up", archetype: "nurturer" },
+                    { text: "Working on a creative project or art", archetype: "creative" },
+                    { text: "Scrolling through memes and sending funny videos to friends", archetype: "jokester" },
+                    { text: "Meditating, journaling, or doing tarot readings", archetype: "mystic" }
+                ]
+            },
+            {
+                question: "What type of conversation lights you up the most?",
+                options: [
+                    { text: "Deep debates about philosophy, science, or big ideas", archetype: "intellectual" },
+                    { text: "Sharing travel stories and adventure experiences", archetype: "adventurer" },
+                    { text: "Heart-to-heart talks about feelings and relationships", archetype: "nurturer" },
+                    { text: "Brainstorming creative ideas and artistic visions", archetype: "creative" },
+                    { text: "Making each other laugh with jokes and wit", archetype: "jokester" },
+                    { text: "Discussing spiritual experiences and life's deeper meaning", archetype: "mystic" }
+                ]
+            },
+            {
+                question: "When you're stressed, what helps you the most?",
+                options: [
+                    { text: "Reading something informative or solving a puzzle", archetype: "intellectual" },
+                    { text: "Going for a run, hike, or trying something new", archetype: "adventurer" },
+                    { text: "Talking to someone who understands and validates my feelings", archetype: "nurturer" },
+                    { text: "Expressing myself through writing, art, or music", archetype: "creative" },
+                    { text: "Watching comedy or chatting with a fun friend", archetype: "jokester" },
+                    { text: "Meditation, mindfulness, or spiritual reflection", archetype: "mystic" }
+                ]
+            },
+            {
+                question: "What's your dream date?",
+                options: [
+                    { text: "A stimulating conversation over coffee at a bookstore", archetype: "intellectual" },
+                    { text: "A spontaneous road trip to somewhere we've never been", archetype: "adventurer" },
+                    { text: "Cooking dinner together and having deep, meaningful talks", archetype: "nurturer" },
+                    { text: "Visiting an art gallery, then creating something together", archetype: "creative" },
+                    { text: "Going to a comedy club or playing fun games", archetype: "jokester" },
+                    { text: "Stargazing, visiting a sacred site, or energy healing session", archetype: "mystic" }
+                ]
+            },
+            {
+                question: "What superpower would you choose?",
+                options: [
+                    { text: "Super intelligence and the ability to learn anything instantly", archetype: "intellectual" },
+                    { text: "Teleportation - explore anywhere instantly!", archetype: "adventurer" },
+                    { text: "The power to heal others emotionally and physically", archetype: "nurturer" },
+                    { text: "The ability to bring any creative vision to life", archetype: "creative" },
+                    { text: "The power to make anyone laugh anytime", archetype: "jokester" },
+                    { text: "Psychic abilities and deep spiritual insight", archetype: "mystic" }
+                ]
+            },
+            {
+                question: "What's your ideal weekend activity?",
+                options: [
+                    { text: "Learning a new skill or taking a workshop", archetype: "intellectual" },
+                    { text: "Trying a new sport or outdoor activity", archetype: "adventurer" },
+                    { text: "Volunteering or helping someone in need", archetype: "nurturer" },
+                    { text: "Working on an artistic project or DIY craft", archetype: "creative" },
+                    { text: "Hosting a game night or comedy marathon", archetype: "jokester" },
+                    { text: "Attending a spiritual retreat or wellness event", archetype: "mystic" }
+                ]
+            },
+            {
+                question: "What kind of movies or shows do you gravitate toward?",
+                options: [
+                    { text: "Documentaries, sci-fi, or thought-provoking dramas", archetype: "intellectual" },
+                    { text: "Action-adventure, travel shows, or survival stories", archetype: "adventurer" },
+                    { text: "Emotional rom-coms, family dramas, or heartwarming stories", archetype: "nurturer" },
+                    { text: "Indie films, art house cinema, or visually stunning movies", archetype: "creative" },
+                    { text: "Comedies, sitcoms, or stand-up specials", archetype: "jokester" },
+                    { text: "Fantasy, supernatural, or spiritual-themed content", archetype: "mystic" }
+                ]
+            },
+            {
+                question: "How do you handle disagreements?",
+                options: [
+                    { text: "Presenting logical arguments and facts", archetype: "intellectual" },
+                    { text: "Taking action to resolve the issue quickly", archetype: "adventurer" },
+                    { text: "Listening to understand and seeking compromise", archetype: "nurturer" },
+                    { text: "Looking for creative solutions that work for everyone", archetype: "creative" },
+                    { text: "Using humor to lighten the mood", archetype: "jokester" },
+                    { text: "Reflecting on the deeper meaning and lessons", archetype: "mystic" }
+                ]
+            },
+            {
+                question: "What gift would you most appreciate?",
+                options: [
+                    { text: "A rare book or educational course", archetype: "intellectual" },
+                    { text: "A travel experience or adventure gear", archetype: "adventurer" },
+                    { text: "A heartfelt letter or personalized handmade item", archetype: "nurturer" },
+                    { text: "Art supplies or a creative workshop class", archetype: "creative" },
+                    { text: "A joke book or tickets to a comedy show", archetype: "jokester" },
+                    { text: "Crystals, tarot cards, or a meditation retreat", archetype: "mystic" }
+                ]
+            },
+            {
+                question: "What do you value most in relationships?",
+                options: [
+                    { text: "Intellectual stimulation and growth together", archetype: "intellectual" },
+                    { text: "Shared adventures and new experiences", archetype: "adventurer" },
+                    { text: "Emotional support and genuine care", archetype: "nurturer" },
+                    { text: "Creative expression and mutual inspiration", archetype: "creative" },
+                    { text: "Laughter and keeping things fun", archetype: "jokester" },
+                    { text: "Spiritual connection and shared values", archetype: "mystic" }
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let scores = {
+            intellectual: 0,
+            adventurer: 0,
+            nurturer: 0,
+            creative: 0,
+            jokester: 0,
+            mystic: 0
+        };
+
+        function startQuiz() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const questionData = questions[currentQuestion];
+            document.getElementById('question').textContent = questionData.question;
+            document.getElementById('question-number').textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+            
+            const progressFill = document.getElementById('progress-fill');
+            progressFill.style.width = `${(currentQuestion / questions.length) * 100}%`;
+
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+
+            questionData.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.textContent = option.text;
+                optionElement.onclick = () => selectOption(option.archetype, optionElement);
+                optionsContainer.appendChild(optionElement);
+            });
+        }
+
+        function selectOption(archetype, element) {
+            scores[archetype]++;
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    showQuestion();
+                } else {
+                    showResult();
+                }
+            }, 400);
+        }
+
+        function showResult() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('result-container').classList.remove('hidden');
+
+            const sortedArchetypes = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+            const winner = archetypes[sortedArchetypes[0][0]];
+            const winnerScore = sortedArchetypes[0][1];
+            const maxScore = questions.length;
+            const compatibility = Math.round((winnerScore / maxScore) * 100);
+
+            document.getElementById('result-emoji').textContent = winner.emoji;
+            document.getElementById('result-type').textContent = winner.name;
+            document.getElementById('result-description').textContent = winner.description;
+            document.getElementById('compatibility').textContent = `${compatibility}%`;
+        }
+
+        function shareResult() {
+            const type = document.getElementById('result-type').textContent;
+            const compatibility = document.getElementById('compatibility').textContent;
+            const shareText = `I got "${type}" with ${compatibility} compatibility on the AI Partner Personality Quiz! 🤖✨ Take the quiz to find your match!`;
+            
+            navigator.clipboard.writeText(shareText).then(() => {
+                const btn = document.getElementById('share-btn');
+                btn.textContent = '✅ Copied!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '📋 Copy Result';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            scores = {
+                intellectual: 0,
+                adventurer: 0,
+                nurturer: 0,
+                creative: 0,
+                jokester: 0,
+                mystic: 0
+            };
+            document.getElementById('result-container').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+            document.getElementById('progress-fill').style.width = '0%';
+        }
+    </script>
+</body>
+</html>

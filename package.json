@@ -1,0 +1,21 @@
+{
+  "name": "ai-partner-personality-quiz",
+  "version": "1.0.0",
+  "description": "A fun personality quiz to find your perfect AI partner archetype",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "quiz",
+    "personality",
+    "ai",
+    "express"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
